@@ -86,7 +86,8 @@ tester.run('no-invalid-jsx-nesting', noInvalidJSXNesting, {
 			},
 			errors: [
 				{
-					message: 'Invalid HTML nesting: <p> can not be child of <Markdown> (p)',
+					message:
+						'Invalid HTML nesting: <p> can not be child of <Markdown> (p)',
 				},
 			],
 		},
@@ -99,7 +100,8 @@ tester.run('no-invalid-jsx-nesting', noInvalidJSXNesting, {
 			},
 			errors: [
 				{
-					message: 'Invalid HTML nesting: <Markdown> (div) can not be child of <Card> (p)',
+					message:
+						'Invalid HTML nesting: <Markdown> (div) can not be child of <Card> (p)',
 				},
 			],
 		},
