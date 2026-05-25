@@ -39,5 +39,19 @@ tester.run('no-invalid-jsx-nesting', noInvalidJSXNesting, {
 				},
 			],
 		},
+		{
+			code: '<p><Markdown /></p>',
+			settings: {
+				'validate-jsx-nesting': {
+					components: { Markdown: 'div' },
+				},
+			},
+			errors: [
+				{
+					message:
+						'Invalid HTML nesting: <Markdown> (div) can not be child of <p>',
+				},
+			],
+		},
 	],
 })
