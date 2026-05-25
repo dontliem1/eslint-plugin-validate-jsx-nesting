@@ -52,6 +52,31 @@ Add the `"validate-jsx-nesting/no-invalid-jsx-nesting"` rule in your ESLint conf
 
 <br />
 
+### Step 3: Map components to HTML elements (optional)
+
+Some components are thin wrappers around a known HTML element — for example a `<Markdown>` renderer that outputs a `<div>`, or an `<InputLabel>` that outputs a `<label>`. By default the rule cannot see through these and skips any nesting that involves a component.
+
+You can tell the rule what HTML element a component renders via the shared `settings`:
+
+```json
+{
+	"settings": {
+		"validate-jsx-nesting": {
+			"components": {
+				"Markdown": "div",
+				"InputLabel": "label"
+			}
+		}
+	}
+}
+```
+
+With this setting, the rule treats `<Markdown>` as `<div>` and `<InputLabel>` as `<label>` for nesting checks. So `<h1><Markdown /></h1>` will be reported as invalid (a `<div>` cannot be a child of `<h1>`).
+
+The mapping is one level deep — values must be HTML element names, not other component names. Components without a mapping continue to be skipped as before.
+
+<br />
+
 ## Testing Suite
 
 The core validation logic is in [validate-html-nesting](https://github.com/MananTank/validate-html-nesting) library and you can checkout the testing suite [here](https://github.com/MananTank/validate-html-nesting/blob/main/tests/validation.test.js).
