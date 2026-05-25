@@ -21,6 +21,30 @@ tester.run('no-invalid-jsx-nesting', noInvalidJSXNesting, {
 		{ code: '<Foo> <Bar /> </Foo>' },
 		{ code: '<p> <Bar /> </p>' },
 		{ code: '<P> <P /> </P>' },
+		{
+			code: '<div><Markdown /></div>',
+			settings: {
+				'validate-jsx-nesting': {
+					components: { Markdown: 'div' },
+				},
+			},
+		},
+		{
+			code: '<Markdown><span /></Markdown>',
+			settings: {
+				'validate-jsx-nesting': {
+					components: { Markdown: 'div' },
+				},
+			},
+		},
+		{
+			code: '<p><Unmapped /></p>',
+			settings: {
+				'validate-jsx-nesting': {
+					components: { Markdown: 'div' },
+				},
+			},
+		},
 	],
 	invalid: [
 		{
@@ -50,6 +74,32 @@ tester.run('no-invalid-jsx-nesting', noInvalidJSXNesting, {
 				{
 					message:
 						'Invalid HTML nesting: <Markdown> (div) can not be child of <p>',
+				},
+			],
+		},
+		{
+			code: '<Markdown><p>hi</p></Markdown>',
+			settings: {
+				'validate-jsx-nesting': {
+					components: { Markdown: 'p' },
+				},
+			},
+			errors: [
+				{
+					message: 'Invalid HTML nesting: <p> can not be child of <Markdown> (p)',
+				},
+			],
+		},
+		{
+			code: '<Card><Markdown /></Card>',
+			settings: {
+				'validate-jsx-nesting': {
+					components: { Card: 'p', Markdown: 'div' },
+				},
+			},
+			errors: [
+				{
+					message: 'Invalid HTML nesting: <Markdown> (div) can not be child of <Card> (p)',
 				},
 			],
 		},
