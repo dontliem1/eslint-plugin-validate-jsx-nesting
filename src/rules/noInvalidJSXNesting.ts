@@ -42,24 +42,28 @@ export const noInvalidJSXNesting: Rule.RuleModule = {
 
 		return {
 			JSXElement(node: any) {
+				// get node and it's parent
 				const jsxElement = node as JSXElement
 				const parent = node.parent
 
-				// child must be a JSXIdentifier name (skip JSXMemberExpression, JSXNamespacedName)
+				// return if node is not a native element or known component
 				const elName = jsxElement.openingElement.name
 				if (elName.type !== 'JSXIdentifier') return
 				const childTag = resolveTag(elName.name, components)
 				if (childTag === null) return
 
-				// parent must be a JSXElement with a JSXIdentifier name
+				// return if parent is not a native element or known component
 				if (!isJSXElement(parent)) return
 				const parentElName = parent.openingElement.name
 				if (parentElName.type !== 'JSXIdentifier') return
 				const parentTag = resolveTag(parentElName.name, components)
 				if (parentTag === null) return
 
+				// if both are native elements, check if the nesting is valid
+				// return if nesting is valid
 				if (isValidHTMLNesting(parentTag, childTag)) return
 
+				// report error if nesting is invalid
 				context.report({
 					node,
 					message: `Invalid HTML nesting: ${formatTagDisplay(
